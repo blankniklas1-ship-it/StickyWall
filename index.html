@@ -73,7 +73,7 @@ h1{font-size:clamp(27px,4vw,38px);margin:0 0 7px;letter-spacing:-1.4px}.sub{colo
  </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 /* 1. Trage hier URL und anon key aus deinem Supabase-Projekt ein. */
 const SUPABASE_URL = "DEINE_SUPABASE_PROJECT_URL";
@@ -84,7 +84,11 @@ const $ = id => document.getElementById(id);
 let selectedColor = COLORS[0], mode = "solo", roomId = null, roomCode = null, displayName = "Gast";
 let supabase = null, channel = null, notes = [], dragging = null;
 
-function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
+window.addEventListener("error", e => {
+  const t = $("toast");
+  if(t){t.textContent="App-Fehler: "+(e.message||"Bitte Seite neu laden.");t.style.display="block";}
+});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initColors(){
  $("colorChoices").innerHTML="";
@@ -115,7 +119,7 @@ async function deleteNote(id){
 }
 async function addNote(content,color){
  const n={content,color,author:mode==="solo"?"Ich":displayName,tilt:(Math.random()*2-1)*2};
- if(mode==="solo"){notes.unshift({id:crypto.randomUUID(),...n});saveSolo();render();return}
+ if(mode==="solo"){notes.unshift({id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+"-"+Math.random().toString(16).slice(2)),...n});saveSolo();render();return}
  const {error}=await supabase.from("notes").insert({room_id:roomId,user_id:(await supabase.auth.getUser()).data.user.id,content,color,author:displayName,tilt:n.tilt});
  if(error)toast("Zettel konnte nicht gespeichert werden.");
 }
@@ -148,9 +152,25 @@ function soloMode(){
  $("heading").textContent="Deine Pinnwand.";$("subheading").textContent="Schreib deine Gedanken auf – jeder Zettel hat seinen Platz.";
  $("status").textContent="Privater Modus";$("roomChip").hidden=true;$("groupBtn").textContent="Gruppe";$("soloBtn").hidden=true;render();
 }
-$("addBtn").onclick=()=>{$("noteText").value="";selectedColor=COLORS[0];initColors();$("noteModal").classList.add("show");$("noteText").focus()};
-$("cancelNote").onclick=()=>$("noteModal").classList.remove("show");
-$("saveNote").onclick=async()=>{const t=$("noteText").value.trim();if(!t){toast("Schreib zuerst eine Nachricht.");return}await addNote(t,selectedColor);$("noteModal").classList.remove("show")};
+function openNoteModal(){
+  $("noteText").value="";
+  selectedColor=COLORS[0];
+  initColors();
+  $("noteModal").classList.add("show");
+}
+function closeNoteModal(){ $("noteModal").classList.remove("show"); }
+$("addBtn").addEventListener("click", openNoteModal);
+$("cancelNote").addEventListener("click", closeNoteModal);
+$("saveNote").addEventListener("click", async ()=>{
+  const t=$("noteText").value.trim();
+  if(!t){toast("Schreib zuerst eine Nachricht.");$("noteText").focus();return;}
+  try {
+    await addNote(t,selectedColor);
+    closeNoteModal();
+  } catch(e) {
+    toast("Der Zettel konnte nicht gespeichert werden: "+(e.message||"Unbekannter Fehler"));
+  }
+});
 $("groupBtn").onclick=()=>{$("modalError").textContent="";$("roomCode").value="";$("displayName").value=displayName==="Gast"?"":displayName;$("groupModal").classList.add("show")};
 $("cancelGroup").onclick=()=>$("groupModal").classList.remove("show");
 $("soloBtn").onclick=soloMode;
