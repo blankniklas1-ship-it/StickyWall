@@ -2,235 +2,188 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StickyWall – Deine digitale Pinnwand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StickyWall – Meine Pinnwand</title>
 <style>
-:root{--bg:#f5f3ee;--ink:#252525;--muted:#777;--panel:#fff;--line:#e8e5de;--accent:#303b35}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}
-.brand{font-weight:850;font-size:21px;letter-spacing:-.8px}.brand span{color:#d39b36}.top-actions{display:flex;gap:9px;align-items:center}
-button,input,textarea{font:inherit}button{border:0;border-radius:11px;padding:10px 15px;background:var(--accent);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#f0f0eb;color:#333}button.ghost{background:transparent;color:#555}button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1200px;margin:auto;padding:25px 22px 60px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:8px 0 22px}
-h1{font-size:clamp(27px,4vw,38px);margin:0 0 7px;letter-spacing:-1.4px}.sub{color:var(--muted);margin:0}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.board{min-height:65vh;border:1px solid #e5e0d5;border-radius:20px;padding:22px;background-color:#eae7df;background-image:radial-gradient(#d8d2c6 1px,transparent 1px);background-size:18px 18px;display:flex;align-content:flex-start;align-items:flex-start;gap:17px;flex-wrap:wrap;position:relative}
-.note{width:190px;min-height:165px;padding:15px 14px 12px;box-shadow:0 5px 13px #24201820;position:relative;transform:rotate(var(--tilt,0deg));display:flex;flex-direction:column;gap:10px;touch-action:pan-y;cursor:grab;user-select:none}
-.note:active{cursor:grabbing}.note textarea{width:100%;min-height:100px;resize:vertical;border:0;background:transparent;outline:none;color:#292929;font-size:15px;line-height:1.45;user-select:text}
-.note-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#555;gap:6px}.note-foot button{background:#00000012;color:#333;padding:4px 7px;border-radius:7px;font-size:11px}
-.note-colors{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.note-colors button.note-color{width:15px;height:15px;min-width:15px;padding:0;border-radius:50%;border:1px solid #0002}
-.note-colors button.note-color.active{outline:2px solid #333;outline-offset:1px}
-.note-author{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
-.empty{width:100%;text-align:center;color:#777;padding:75px 15px}.empty strong{display:block;color:#444;font-size:18px;margin-bottom:7px}
-.modal-backdrop{position:fixed;inset:0;background:#17171770;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
-.modal-backdrop.show{display:flex}.modal{background:white;border-radius:18px;padding:23px;width:min(440px,100%);box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 7px}.modal p{color:#666;margin:0 0 18px;font-size:14px}
-.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;outline-color:#829486}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.colors{display:flex;gap:9px;flex-wrap:wrap}.color{width:30px;height:30px;border:2px solid #0001;border-radius:50%;padding:0}.color.selected{outline:3px solid #333;outline-offset:2px}
-.status{font-size:12px;color:#777}.room-chip{background:#f0eee8;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#252b27;color:white;padding:11px 16px;border-radius:11px;display:none;z-index:30;max-width:90%;font-size:14px}
-@media(max-width:650px){header{padding:0 14px}.top-actions .hide-mobile{display:none}main{padding:20px 13px 45px}.intro{display:block}.toolbar{margin-top:17px}.board{padding:13px;gap:13px}.note{width:calc(50% - 7px);min-height:160px;padding:12px}.note textarea{font-size:14px}}
+:root{--page:#f5f3ee;--ink:#292929;--muted:#777;--accent:#344139}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:66px;background:#fff;border-bottom:1px solid #e7e3da;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:21px;font-weight:850;letter-spacing:-.8px}.logo span{color:#c68d2d}
+main{max-width:1150px;margin:auto;padding:26px 20px 50px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+h1{font-size:clamp(27px,4vw,37px);letter-spacing:-1.2px;margin:0 0 5px}
+p{margin:0;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0}
+.add{background:var(--accent);color:#fff;border-radius:11px;padding:11px 16px;font-weight:700}
+.board{min-height:72vh;height:760px;padding:18px;border:9px solid #80552f;border-radius:9px;position:relative;overflow:hidden;background-color:#b9824e;background-image:linear-gradient(90deg,rgba(65,34,13,.18),transparent 12%,rgba(255,220,165,.12) 48%,rgba(70,38,16,.12)),repeating-linear-gradient(0deg,rgba(75,39,17,.22) 0px,rgba(75,39,17,.22) 2px,transparent 2px,transparent 112px),repeating-linear-gradient(0deg,#a96f3f 0px,#c18a58 54px,#a97445 110px,#986039 112px);box-shadow:inset 0 0 24px #4b2a174d,0 5px 14px #30201030}
+.board:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background:repeating-linear-gradient(3deg,transparent 0 17px,rgba(255,235,195,.18) 18px,transparent 20px,rgba(65,35,15,.12) 22px,transparent 27px)}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(35,18,8,.15),transparent 4%,transparent 96%,rgba(35,18,8,.15))}
+.note{position:absolute;z-index:1;width:200px;min-height:190px;padding:13px 13px 10px;box-shadow:0 5px 13px #24201820;display:flex;flex-direction:column;gap:9px;transform:rotate(var(--tilt,0deg))}
+.note-grip{height:17px;margin:-4px -2px 3px;cursor:grab;touch-action:none;position:relative}
+.note-grip:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6 0 12%,#a72f25 22%,#741c18 75%);box-shadow:0 1px 2px #34201488}
+.note.dragging{z-index:10;box-shadow:0 12px 24px #1b120c55}
+.note textarea{width:100%;min-height:112px;flex:1;resize:vertical;background:transparent;border:0;outline:0;color:#292929;font:15px/1.45 system-ui,sans-serif;padding:0}
+.note textarea::placeholder{color:#6b665b99}
+.note-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.palette{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.swatch{width:19px;height:19px;min-width:19px;border-radius:50%;padding:0;border:1px solid #0002}
+.swatch.active{outline:2px solid #343434;outline-offset:2px}
+.delete{font-size:11px;color:#444;background:#00000012;border-radius:7px;padding:5px 7px}
+.empty{width:100%;text-align:center;padding:85px 15px;color:#777}
+.empty b{display:block;color:#444;font-size:18px;margin-bottom:7px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292e2a;color:white;padding:10px 15px;border-radius:10px;display:none}
+@media(max-width:600px){header{padding:0 14px}main{padding:20px 12px}.top{align-items:flex-start;flex-direction:column}.board{height:900px;min-height:900px;padding:10px;border-width:6px}.note{width:155px;min-height:175px;padding:10px}.note textarea{font-size:14px;min-height:105px}.swatch{width:17px;height:17px;min-width:17px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">Sticky<span>Wall</span></div>
-  <div class="top-actions">
-    <span id="roomChip" class="room-chip" hidden></span>
-    <button class="secondary hide-mobile" id="soloBtn">Eigene Pinnwand</button>
-    <button id="groupBtn">Gruppe</button>
-  </div>
-</header>
+<header><div class="logo">Sticky<span>Wall</span></div><span style="font-size:13px;color:#777">Deine private Pinnwand</span></header>
 <main>
-  <section class="intro">
-    <div><h1 id="heading">Deine Pinnwand.</h1><p class="sub" id="subheading">Schreib deine Gedanken auf – jeder Zettel hat seinen Platz.</p></div>
-    <div class="toolbar">
-      <span class="status" id="status">Privater Modus</span>
-      <button id="addBtn" type="button">＋ Neuer Zettel</button>
-    </div>
-  </section>
-  <section class="board" id="board" aria-label="Pinnwand">
-    <div class="empty"><strong>Deine Pinnwand ist noch leer.</strong>Klicke auf „Neuer Zettel“, um loszulegen.</div>
-  </section>
-</main>
-
-<div class="modal-backdrop" id="groupModal">
- <div class="modal">
-  <h2>Gemeinsam schreiben</h2>
-  <p>Erstelle eine Gruppe mit deinem eigenen Code oder tritt einer bestehenden Pinnwand bei. Es gibt kein festes Mitgliederlimit.</p>
-  <label class="field"><span>Dein Anzeigename</span><input id="displayName" maxlength="24" placeholder="z. B. Alex"></label>
-  <label class="field"><span>Gruppencode</span><input id="roomCode" maxlength="20" placeholder="z. B. FREUNDE27"></label>
-  <div class="modal-actions" style="justify-content:space-between">
-   <button class="secondary" id="cancelGroup">Abbrechen</button>
-   <div style="display:flex;gap:8px"><button class="secondary" id="joinBtn">Beitreten</button><button id="createBtn">Gruppe erstellen</button></div>
+  <div class="top">
+    <div><h1>Deine Pinnwand.</h1><p>Schreib deine Gedanken auf und gestalte deine Zettel in deinen Lieblingsfarben.</p></div>
+    <button class="add" id="addBtn" type="button">＋ Neuer Zettel</button>
   </div>
-  <p id="modalError" style="color:#b33;margin:12px 0 0;min-height:18px"></p>
- </div>
-</div>
-<div class="modal-backdrop" id="noteModal">
- <div class="modal">
-  <h2>Neuer Post-it</h2><p>Was möchtest du festhalten?</p>
-  <label class="field"><span>Nachricht</span><input id="noteText" maxlength="500" placeholder="Schreib etwas auf..."></label>
-  <div class="field"><span>Farbe</span><div class="colors" id="colorChoices"></div></div>
-  <div class="modal-actions"><button class="secondary" id="cancelNote">Abbrechen</button><button id="saveNote">Zettel hinzufügen</button></div>
- </div>
-</div>
+  <section class="board" id="board" aria-label="Meine Post-it Pinnwand"></section>
+</main>
 <div class="toast" id="toast"></div>
 <script>
-/* 1. Trage hier URL und anon key aus deinem Supabase-Projekt ein. */
-const SUPABASE_URL = "DEINE_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "DEIN_SUPABASE_ANON_KEY";
+"use strict";
+const COLORS = ["#fff0a8","#ffd8df","#cce8ff","#d8f2d0","#eadcff","#ffdfbd","#ffffff","#ffc9a8","#d5e7dc","#e8e0c9"];
+const STORAGE_KEY = "stickywall_solo_notes_v2";
+const board = document.getElementById("board");
+const toastBox = document.getElementById("toast");
+let notes = [];
 
-const COLORS = ["#fff0a8","#ffd8df","#cce8ff","#d8f2d0","#eadcff","#ffdfbd"];
-const $ = id => document.getElementById(id);
-let selectedColor = COLORS[0], mode = "solo", roomId = null, roomCode = null, displayName = "Gast";
-let supabase = null, channel = null, notes = [], dragging = null;
-
-function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
-// Keine pauschale Fehlermeldung einblenden, wenn ein unkritischer Browserfehler auftritt.
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function initColors(){
- $("colorChoices").innerHTML="";
- COLORS.forEach(c=>{const b=document.createElement("button");b.className="color"+(c===selectedColor?" selected":"");b.style.background=c;b.type="button";b.onclick=()=>{selectedColor=c;initColors()};$("colorChoices").append(b)});
+function showToast(message){
+  toastBox.textContent = message;
+  toastBox.style.display = "block";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>toastBox.style.display="none",2200);
 }
-function loadSolo(){try{return JSON.parse(localStorage.getItem("stickywall_notes")||"[]")}catch{return []}}
-function saveSolo(){localStorage.setItem("stickywall_notes",JSON.stringify(notes))}
+function makeId(){
+  return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+    Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); }
+  catch(e){ showToast("Speichern im Browser ist gerade nicht möglich."); }
+}
+function load(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    notes = Array.isArray(saved) ? saved : [];
+  } catch(e) { notes=[]; }
+}
+function addNote(){
+  notes.unshift({id:makeId(),text:"",color:COLORS[0],tilt:(Math.random()*2-1)*1.5,x:18+(notes.length%4)*24,y:18+(notes.length%5)*22});
+  save();
+  render();
+  const first = board.querySelector(".note textarea");
+  if(first) first.focus();
+}
+function removeNote(id){
+  notes = notes.filter(note=>note.id!==id);
+  save();
+  render();
+}
+function changeText(id,text){
+  const note=notes.find(n=>n.id===id);
+  if(!note) return;
+  note.text=text;
+  save();
+}
+function changeColor(id,color){
+  const note=notes.find(n=>n.id===id);
+  if(!note || !COLORS.includes(color)) return;
+  note.color=color;
+  save();
+  const card=board.querySelector('[data-id="'+CSS.escape(id)+'"]');
+  if(card){
+    card.style.backgroundColor=color;
+    card.querySelectorAll(".swatch").forEach(btn=>{
+      btn.classList.toggle("active",btn.dataset.color===color);
+    });
+  }
+}
 function render(){
- const board=$("board");board.innerHTML="";
- if(!notes.length){board.innerHTML='<div class="empty"><strong>Deine Pinnwand ist noch leer.</strong>Klicke auf „Neuer Zettel“, um loszulegen.</div>';return}
- notes.forEach(n=>{
-  const el=document.createElement("article");el.className="note";el.dataset.id=n.id;el.style.background=n.color||COLORS[0];el.style.setProperty("--tilt",`${n.tilt||0}deg`);
-  el.innerHTML=`<textarea maxlength="500" aria-label="Notiz">${escapeHtml(n.content||"")}</textarea>
-    <div class="note-foot">
-      <span class="note-author">${escapeHtml(n.author||"Ich")}</span>
-      <div class="note-colors" aria-label="Zettelfarbe ändern">
-        ${COLORS.map(c=>`<button type="button" class="note-color${(n.color||COLORS[0])===c?" active":""}" data-color="${c}" title="Farbe ändern" aria-label="Farbe ${c}" style="background:${c}"></button>`).join("")}
-      </div>
-      <button type="button" class="delete">Löschen</button>
-    </div>`;
-  el.querySelectorAll(".note-color").forEach(btn=>{
-    btn.addEventListener("click",async e=>{
-      e.stopPropagation();
-      const color=btn.dataset.color;
-      try{
-        await updateNote(n.id,{color});
-        el.style.background=color;
-        el.querySelectorAll(".note-color").forEach(b=>b.classList.toggle("active",b.dataset.color===color));
-      }catch(err){toast("Farbe konnte nicht gespeichert werden.");}
+  board.replaceChildren();
+  if(notes.length===0){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.style.position="relative";
+    empty.style.zIndex="1";
+    const title=document.createElement("b");
+    title.textContent="Deine Pinnwand ist noch leer.";
+    const hint=document.createElement("span");
+    hint.textContent="Klicke auf „Neuer Zettel“, um loszulegen.";
+    empty.append(title,hint);
+    board.append(empty);
+    return;
+  }
+  const mobile=window.matchMedia("(max-width:600px)").matches;
+  const cardWidth=mobile?155:200;
+  const maxX=Math.max(0,board.clientWidth-cardWidth-24);
+  const maxY=Math.max(0,board.clientHeight-215);
+  notes.forEach((note,index)=>{
+    if(!Number.isFinite(note.x)) note.x=Math.min(maxX,14+(index%3)*(cardWidth+18)+(index%2)*11);
+    if(!Number.isFinite(note.y)) note.y=Math.min(maxY,18+Math.floor(index/3)*215+(index%3)*13);
+    const card=document.createElement("article");
+    card.className="note"; card.dataset.id=note.id;
+    card.style.left=Math.max(0,Math.min(maxX,note.x))+"px";
+    card.style.top=Math.max(0,Math.min(maxY,note.y))+"px";
+    card.style.backgroundColor=COLORS.includes(note.color)?note.color:COLORS[0];
+    card.style.setProperty("--tilt",(Number(note.tilt)||0)+"deg");
+
+    const grip=document.createElement("div");
+    grip.className="note-grip"; grip.title="Hier ziehen, um den Zettel zu verschieben";
+    const area=document.createElement("textarea");
+    area.maxLength=500; area.placeholder="Hier schreiben...";
+    area.setAttribute("aria-label","Notiz"); area.value=note.text||"";
+    area.addEventListener("input",()=>changeText(note.id,area.value));
+
+    const bottom=document.createElement("div"); bottom.className="note-bottom";
+    const palette=document.createElement("div"); palette.className="palette";
+    palette.setAttribute("aria-label","Farbe auswählen");
+    for(const color of COLORS){
+      const swatch=document.createElement("button");
+      swatch.type="button";
+      swatch.className="swatch"+((note.color||COLORS[0])===color?" active":"");
+      swatch.style.backgroundColor=color; swatch.dataset.color=color;
+      swatch.title="Zettelfarbe ändern"; swatch.setAttribute("aria-label","Farbe ändern");
+      swatch.addEventListener("click",()=>changeColor(note.id,color));
+      palette.append(swatch);
+    }
+    const del=document.createElement("button");
+    del.type="button"; del.className="delete"; del.textContent="Löschen";
+    del.addEventListener("click",()=>removeNote(note.id));
+    bottom.append(palette,del); card.append(grip,area,bottom); board.append(card);
+
+    grip.addEventListener("pointerdown",event=>{
+      event.preventDefault(); card.classList.add("dragging");
+      grip.setPointerCapture(event.pointerId);
+      const sx=event.clientX, sy=event.clientY;
+      const ox=parseFloat(card.style.left)||0, oy=parseFloat(card.style.top)||0;
+      const move=e=>{
+        const x=Math.max(0,Math.min(board.clientWidth-card.offsetWidth-8,ox+e.clientX-sx));
+        const y=Math.max(0,Math.min(board.clientHeight-card.offsetHeight-8,oy+e.clientY-sy));
+        card.style.left=x+"px"; card.style.top=y+"px"; note.x=x; note.y=y;
+      };
+      const finish=()=>{
+        card.classList.remove("dragging");
+        grip.removeEventListener("pointermove",move);
+        grip.removeEventListener("pointerup",finish);
+        grip.removeEventListener("pointercancel",finish);
+        save();
+      };
+      grip.addEventListener("pointermove",move);
+      grip.addEventListener("pointerup",finish);
+      grip.addEventListener("pointercancel",finish);
     });
   });
-  const area=el.querySelector("textarea");
-  area.placeholder="Hier schreiben...";
-  area.addEventListener("change",()=>updateNote(n.id,{content:area.value}));
-  area.addEventListener("blur",()=>{if(area.value!==(n.content||""))updateNote(n.id,{content:area.value});});
-  el.querySelector(".delete").onclick=()=>deleteNote(n.id);
-  el.addEventListener("pointerdown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="BUTTON")return;dragging={id:n.id,x:e.clientX,y:e.clientY,el};el.setPointerCapture?.(e.pointerId)});
-  el.addEventListener("pointerup",()=>{if(dragging&&dragging.id===n.id){dragging=null}});
-  board.append(el);
- });
 }
-async function updateNote(id,patch){
- if(mode==="solo"){notes=notes.map(n=>n.id===id?{...n,...patch}:n);saveSolo();return}
- const {error}=await supabase.from("notes").update(patch).eq("id",id);if(error)toast("Änderung konnte nicht gespeichert werden.");
-}
-async function deleteNote(id){
- if(mode==="solo"){notes=notes.filter(n=>n.id!==id);saveSolo();render();return}
- const {error}=await supabase.from("notes").delete().eq("id",id);if(error)toast("Zettel konnte nicht gelöscht werden.");
-}
-async function addNote(content,color){
- const n={content,color,author:mode==="solo"?"Ich":displayName,tilt:(Math.random()*2-1)*2};
- if(mode==="solo"){
-  notes.unshift({id:(window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+"-"+Math.random().toString(16).slice(2)),...n});
-  saveSolo();render();return;
-}
- const {data,error}=await supabase.from("notes").insert({room_id:roomId,user_id:(await supabase.auth.getUser()).data.user.id,content,color,author:displayName,tilt:n.tilt}).select().single();
- if(error) throw error;
- notes.unshift(data);render();
-}
-async function setupSupabase(){
- if(SUPABASE_URL.startsWith("DEINE_")||SUPABASE_ANON_KEY.startsWith("DEIN_")){
-   throw new Error("Für Gruppen müssen zuerst Supabase-URL und anon key eingetragen werden.");
- }
- // Supabase wird nur geladen, wenn wirklich eine Gruppe geöffnet wird.
- // Die private Pinnwand braucht dieses externe Script nicht.
- if(!window.supabase){
-   await new Promise((resolve,reject)=>{
-     const script=document.createElement("script");
-     script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-     script.onload=resolve;
-     script.onerror=()=>reject(new Error("Supabase konnte nicht geladen werden. Prüfe deine Internetverbindung oder den Script-Blocker."));
-     document.head.appendChild(script);
-   });
- }
- if(!window.supabase || !window.supabase.createClient){
-   throw new Error("Die Gruppen-Bibliothek konnte nicht gestartet werden.");
- }
- if(!supabase)supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {error}=await supabase.auth.signInAnonymously();
- if(error)throw error;
-}
-async function openGroup(code,name,create){
- await setupSupabase();displayName=name;
- const fn=create?"create_room":"join_room";
- const {data,error}=await supabase.rpc(fn,{p_code:code,p_name:name});
- if(error)throw error;
- roomId=data;roomCode=code.toUpperCase();mode="group";
- $("heading").textContent="Gemeinsame Pinnwand."; $("subheading").textContent="Alle mit diesem Code können hier gemeinsam Notizen hinterlassen.";
- $("status").textContent="Live-Gruppenpinnwand";$("roomChip").hidden=false;$("roomChip").textContent="CODE: "+roomCode;
- $("groupBtn").textContent="Gruppe wechseln";$("soloBtn").hidden=false;
- await fetchNotes();
- if(channel)await supabase.removeChannel(channel);
- channel=supabase.channel("room-"+roomId).on("postgres_changes",{event:"*",schema:"public",table:"notes",filter:"room_id=eq."+roomId},()=>fetchNotes()).subscribe();
-}
-async function fetchNotes(){
- const {data,error}=await supabase.from("notes").select("*").eq("room_id",roomId).order("created_at",{ascending:false});
- if(error){toast("Notizen konnten nicht geladen werden.");return}
- notes=data||[];render();
-}
-function soloMode(){
- if(channel&&supabase){supabase.removeChannel(channel);channel=null}
- mode="solo";roomId=null;roomCode=null;notes=loadSolo();
- $("heading").textContent="Deine Pinnwand.";$("subheading").textContent="Schreib deine Gedanken auf – jeder Zettel hat seinen Platz.";
- $("status").textContent="Privater Modus";$("roomChip").hidden=true;$("groupBtn").textContent="Gruppe";$("soloBtn").hidden=true;render();
-}
-function openNoteModal(){
-  $("noteText").value="";
-  selectedColor=COLORS[0];
-  initColors();
-  $("noteModal").classList.add("show");
-}
-function closeNoteModal(){ $("noteModal").classList.remove("show"); }
-$("addBtn").addEventListener("click", async ()=>{
-  try {
-    await addNote("", COLORS[0]);
-    render();
-    const first = $("board").querySelector(".note textarea");
-    if(first) first.focus();
-  } catch(e) {
-    toast("Zettel konnte nicht erstellt werden: "+(e.message||"Unbekannter Fehler"));
-  }
-});
-$("cancelNote").addEventListener("click", closeNoteModal);
-$("saveNote").addEventListener("click", async ()=>{
-  const t=$("noteText").value.trim();
-  if(!t){toast("Schreib zuerst eine Nachricht.");$("noteText").focus();return;}
-  try { await addNote(t,selectedColor); closeNoteModal(); }
-  catch(e) { toast("Zettel konnte nicht gespeichert werden: "+(e.message||"Unbekannter Fehler")); }
-});
-$("groupBtn").onclick=()=>{$("modalError").textContent="";$("roomCode").value="";$("displayName").value=displayName==="Gast"?"":displayName;$("groupModal").classList.add("show")};
-$("cancelGroup").onclick=()=>$("groupModal").classList.remove("show");
-$("soloBtn").onclick=soloMode;
-async function groupAction(create){
- const name=$("displayName").value.trim(),code=$("roomCode").value.trim().toUpperCase().replace(/\s/g,"");
- if(!name||!code){$("modalError").textContent="Bitte Namen und Gruppencode eingeben.";return}
- if(!/^[A-Z0-9_-]{4,20}$/.test(code)){$("modalError").textContent="Der Code muss 4–20 Zeichen haben (Buchstaben, Zahlen, _ oder -).";return}
- $("createBtn").disabled=true;$("joinBtn").disabled=true;$("modalError").textContent="Verbindung wird hergestellt…";
- try{await openGroup(code,name,create);$("groupModal").classList.remove("show");toast(create?"Gruppe erstellt!":"Du bist der Gruppe beigetreten.");}
- catch(e){$("modalError").textContent=e.message||"Das hat nicht geklappt. Prüfe den Code und die Supabase-Einstellungen."}
- finally{$("createBtn").disabled=false;$("joinBtn").disabled=false}
-}
-$("createBtn").onclick=()=>groupAction(true);$("joinBtn").onclick=()=>groupAction(false);
-initColors();soloMode();
+document.getElementById("addBtn").addEventListener("click",addNote);
+load();
+render();
 </script>
 </body>
 </html>
