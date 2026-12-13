@@ -85,10 +85,7 @@ let selectedColor = COLORS[0], mode = "solo", roomId = null, roomCode = null, di
 let supabase = null, channel = null, notes = [], dragging = null;
 
 function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
-window.addEventListener("error", e => {
-  const t = $("toast");
-  if(t){t.textContent="App-Fehler: "+(e.message||"Bitte Seite neu laden.");t.style.display="block";}
-});
+// Keine pauschale Fehlermeldung einblenden, wenn ein unkritischer Browserfehler auftritt.
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initColors(){
  $("colorChoices").innerHTML="";
