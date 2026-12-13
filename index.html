@@ -19,14 +19,11 @@ button{font:inherit;cursor:pointer;border:0}
 .board{min-height:72vh;height:760px;padding:18px;border:10px solid #6b472f;border-radius:10px;position:relative;overflow:hidden;background-color:#9a6847;background-image:radial-gradient(ellipse at 18% 22%,rgba(226,183,139,.22),transparent 38%),radial-gradient(ellipse at 82% 76%,rgba(58,31,18,.18),transparent 42%),repeating-linear-gradient(0deg,rgba(255,226,190,.035) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 28px #42271666,0 6px 18px #30201035}
 .board:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(49,26,14,.18) 100%)}
 .board:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,235,210,.12) .7px,transparent .9px);background-size:5px 5px;opacity:.28}
-.note{position:absolute;z-index:1;width:200px;min-height:190px;padding:13px 13px 10px;box-shadow:0 5px 13px #24201820;display:flex;flex-direction:column;gap:9px;transform:rotate(var(--tilt,0deg))}
-.note-grip{height:17px;margin:-4px -2px 3px;cursor:grab;touch-action:none;position:relative}
-.note-grip:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6 0 12%,#a72f25 22%,#741c18 75%);box-shadow:0 1px 2px #34201488}
+.note{position:absolute;z-index:1;width:190px;height:190px;padding:18px 15px 12px;box-shadow:0 5px 13px #24201820;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transform:rotate(var(--tilt,0deg));cursor:grab;touch-action:none;overflow:hidden}
 .note.dragging{z-index:10;box-shadow:0 12px 24px #1b120c55}
-.note textarea{width:100%;min-height:112px;flex:1;resize:vertical;background:transparent;border:0;outline:0;color:#292929;font:15px/1.45 system-ui,sans-serif;padding:0}
-.note textarea::placeholder{color:#6b665b99}
+.note-text{width:100%;flex:1;min-height:0;overflow-wrap:anywhere;white-space:pre-wrap;color:#292929;font:15px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
 .note-bottom{display:flex;justify-content:flex-end;align-items:center;gap:6px}
-.delete{font-size:11px;color:#444;background:#00000012;border-radius:7px;padding:5px 7px}
+.delete{font-size:11px;color:#444;background:#00000012;border-radius:7px;padding:5px 7px;cursor:pointer}
 .composer{display:none;background:#f8f3ed;border:1px solid #dfd1c2;border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 5px 16px #3c28151a}
 .composer.open{display:block}
 .composer-title{font-weight:750;margin-bottom:10px}
@@ -40,24 +37,24 @@ button{font:inherit;cursor:pointer;border:0}
 .empty{width:100%;text-align:center;padding:85px 15px;color:#777}
 .empty b{display:block;color:#444;font-size:18px;margin-bottom:7px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292e2a;color:white;padding:10px 15px;border-radius:10px;display:none}
-@media(max-width:600px){header{padding:0 14px}main{padding:20px 12px}.top{align-items:flex-start;flex-direction:column}.board{height:900px;min-height:900px;padding:10px;border-width:6px}.note{width:155px;min-height:175px;padding:10px}.note textarea{font-size:14px;min-height:105px}.swatch{width:17px;height:17px;min-width:17px}}
+@media(max-width:600px){header{padding:0 14px}main{padding:20px 12px}.top{align-items:flex-start;flex-direction:column}.board{height:900px;min-height:900px;padding:10px;border-width:6px}.note{width:150px;height:150px;padding:13px 11px 9px}.note-text{font-size:14px}.swatch{width:17px;height:17px;min-width:17px}}
 </style>
 </head>
 <body>
 <header><div class="logo">Sticky<span>Wall</span></div><span style="font-size:13px;color:#777">Deine private Pinnwand</span></header>
 <main>
   <div class="top">
-    <div><h1>Deine Pinnwand.</h1><p>Wähle zuerst eine Farbe, schreibe deinen Text und platziere den Sticker frei auf deiner Pinnwand.</p></div>
+    <div><h1>Deine Pinnwand.</h1><p>Wähle zuerst eine Farbe, schreibe deinen Text und erstelle deinen fertigen quadratischen Post-it.</p></div>
     <button class="add" id="addBtn" type="button">＋ Neuer Zettel</button>
   </div>
-  <section class="composer" id="composer" aria-label="Neuen Sticker erstellen">
+  <section class="composer" id="composer" aria-label="Neuen Post-it erstellen">
     <div class="composer-title">1. Farbe auswählen</div>
     <div class="composer-colors" id="composerColors"></div>
     <div class="composer-title">2. Text schreiben</div>
     <textarea id="newNoteText" maxlength="500" placeholder="Was möchtest du auf deinen Sticker schreiben?"></textarea>
     <div class="composer-actions">
       <button class="cancel" id="cancelCreate" type="button">Abbrechen</button>
-      <button class="create" id="createNote" type="button">Sticker erstellen</button>
+      <button class="create" id="createNote" type="button">Post-it erstellen</button>
     </div>
   </section>
   <section class="board" id="board" aria-label="Meine Post-it Pinnwand"></section>
@@ -139,12 +136,6 @@ function removeNote(id){
   save();
   render();
 }
-function changeText(id,text){
-  const note=notes.find(n=>n.id===id);
-  if(!note) return;
-  note.text=text;
-  save();
-}
 function render(){
   board.replaceChildren();
   if(notes.length===0){
@@ -161,9 +152,10 @@ function render(){
     return;
   }
   const mobile=window.matchMedia("(max-width:600px)").matches;
-  const cardWidth=mobile?155:200;
+  const cardWidth=mobile?150:190;
+  const cardHeight=cardWidth;
   const maxX=Math.max(0,board.clientWidth-cardWidth-24);
-  const maxY=Math.max(0,board.clientHeight-215);
+  const maxY=Math.max(0,board.clientHeight-cardHeight-24);
   notes.forEach((note,index)=>{
     if(!Number.isFinite(note.x)) note.x=Math.min(maxX,14+(index%3)*(cardWidth+18)+(index%2)*11);
     if(!Number.isFinite(note.y)) note.y=Math.min(maxY,18+Math.floor(index/3)*215+(index%3)*13);
@@ -174,22 +166,20 @@ function render(){
     card.style.backgroundColor=COLORS.includes(note.color)?note.color:COLORS[0];
     card.style.setProperty("--tilt",(Number(note.tilt)||0)+"deg");
 
-    const grip=document.createElement("div");
-    grip.className="note-grip"; grip.title="Hier ziehen, um den Zettel zu verschieben";
-    const area=document.createElement("textarea");
-    area.maxLength=500; area.placeholder="Hier schreiben...";
-    area.setAttribute("aria-label","Notiz"); area.value=note.text||"";
-    area.addEventListener("input",()=>changeText(note.id,area.value));
+    const text=document.createElement("div");
+    text.className="note-text";
+    text.textContent=note.text||"";
 
     const bottom=document.createElement("div"); bottom.className="note-bottom";
     const del=document.createElement("button");
     del.type="button"; del.className="delete"; del.textContent="Löschen";
     del.addEventListener("click",()=>removeNote(note.id));
-    bottom.append(del); card.append(grip,area,bottom); board.append(card);
+    bottom.append(del); card.append(text,bottom); board.append(card);
 
-    grip.addEventListener("pointerdown",event=>{
+    card.addEventListener("pointerdown",event=>{
+      if(event.target.closest("button")) return;
       event.preventDefault(); card.classList.add("dragging");
-      grip.setPointerCapture(event.pointerId);
+      card.setPointerCapture(event.pointerId);
       const sx=event.clientX, sy=event.clientY;
       const ox=parseFloat(card.style.left)||0, oy=parseFloat(card.style.top)||0;
       const move=e=>{
@@ -199,14 +189,14 @@ function render(){
       };
       const finish=()=>{
         card.classList.remove("dragging");
-        grip.removeEventListener("pointermove",move);
-        grip.removeEventListener("pointerup",finish);
-        grip.removeEventListener("pointercancel",finish);
+        card.removeEventListener("pointermove",move);
+        card.removeEventListener("pointerup",finish);
+        card.removeEventListener("pointercancel",finish);
         save();
       };
-      grip.addEventListener("pointermove",move);
-      grip.addEventListener("pointerup",finish);
-      grip.addEventListener("pointercancel",finish);
+      card.addEventListener("pointermove",move);
+      card.addEventListener("pointerup",finish);
+      card.addEventListener("pointercancel",finish);
     });
   });
 }
