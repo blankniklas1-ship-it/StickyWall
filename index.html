@@ -18,6 +18,9 @@ h1{font-size:clamp(27px,4vw,38px);margin:0 0 7px;letter-spacing:-1.4px}.sub{colo
 .note{width:190px;min-height:165px;padding:15px 14px 12px;box-shadow:0 5px 13px #24201820;position:relative;transform:rotate(var(--tilt,0deg));display:flex;flex-direction:column;gap:10px;touch-action:pan-y;cursor:grab;user-select:none}
 .note:active{cursor:grabbing}.note textarea{width:100%;min-height:100px;resize:vertical;border:0;background:transparent;outline:none;color:#292929;font-size:15px;line-height:1.45;user-select:text}
 .note-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#555;gap:6px}.note-foot button{background:#00000012;color:#333;padding:4px 7px;border-radius:7px;font-size:11px}
+.note-colors{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.note-colors button.note-color{width:15px;height:15px;min-width:15px;padding:0;border-radius:50%;border:1px solid #0002}
+.note-colors button.note-color.active{outline:2px solid #333;outline-offset:1px}
 .note-author{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
 .empty{width:100%;text-align:center;color:#777;padding:75px 15px}.empty strong{display:block;color:#444;font-size:18px;margin-bottom:7px}
 .modal-backdrop{position:fixed;inset:0;background:#17171770;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
@@ -73,7 +76,6 @@ h1{font-size:clamp(27px,4vw,38px);margin:0 0 7px;letter-spacing:-1.4px}.sub{colo
  </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 /* 1. Trage hier URL und anon key aus deinem Supabase-Projekt ein. */
 const SUPABASE_URL = "DEINE_SUPABASE_PROJECT_URL";
@@ -98,7 +100,25 @@ function render(){
  if(!notes.length){board.innerHTML='<div class="empty"><strong>Deine Pinnwand ist noch leer.</strong>Klicke auf „Neuer Zettel“, um loszulegen.</div>';return}
  notes.forEach(n=>{
   const el=document.createElement("article");el.className="note";el.dataset.id=n.id;el.style.background=n.color||COLORS[0];el.style.setProperty("--tilt",`${n.tilt||0}deg`);
-  el.innerHTML=`<textarea maxlength="500" aria-label="Notiz">${escapeHtml(n.content||"")}</textarea><div class="note-foot"><span class="note-author">${escapeHtml(n.author||"Ich")}</span><button type="button" class="delete">Löschen</button></div>`;
+  el.innerHTML=`<textarea maxlength="500" aria-label="Notiz">${escapeHtml(n.content||"")}</textarea>
+    <div class="note-foot">
+      <span class="note-author">${escapeHtml(n.author||"Ich")}</span>
+      <div class="note-colors" aria-label="Zettelfarbe ändern">
+        ${COLORS.map(c=>`<button type="button" class="note-color${(n.color||COLORS[0])===c?" active":""}" data-color="${c}" title="Farbe ändern" aria-label="Farbe ${c}" style="background:${c}"></button>`).join("")}
+      </div>
+      <button type="button" class="delete">Löschen</button>
+    </div>`;
+  el.querySelectorAll(".note-color").forEach(btn=>{
+    btn.addEventListener("click",async e=>{
+      e.stopPropagation();
+      const color=btn.dataset.color;
+      try{
+        await updateNote(n.id,{color});
+        el.style.background=color;
+        el.querySelectorAll(".note-color").forEach(b=>b.classList.toggle("active",b.dataset.color===color));
+      }catch(err){toast("Farbe konnte nicht gespeichert werden.");}
+    });
+  });
   const area=el.querySelector("textarea");
   area.placeholder="Hier schreiben...";
   area.addEventListener("change",()=>updateNote(n.id,{content:area.value}));
@@ -128,9 +148,26 @@ async function addNote(content,color){
  notes.unshift(data);render();
 }
 async function setupSupabase(){
- if(!window.supabase||SUPABASE_URL.startsWith("DEINE_")||SUPABASE_ANON_KEY.startsWith("DEIN_"))throw new Error("Zuerst Supabase-URL und anon key in der Datei eintragen.");
+ if(SUPABASE_URL.startsWith("DEINE_")||SUPABASE_ANON_KEY.startsWith("DEIN_")){
+   throw new Error("Für Gruppen müssen zuerst Supabase-URL und anon key eingetragen werden.");
+ }
+ // Supabase wird nur geladen, wenn wirklich eine Gruppe geöffnet wird.
+ // Die private Pinnwand braucht dieses externe Script nicht.
+ if(!window.supabase){
+   await new Promise((resolve,reject)=>{
+     const script=document.createElement("script");
+     script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+     script.onload=resolve;
+     script.onerror=()=>reject(new Error("Supabase konnte nicht geladen werden. Prüfe deine Internetverbindung oder den Script-Blocker."));
+     document.head.appendChild(script);
+   });
+ }
+ if(!window.supabase || !window.supabase.createClient){
+   throw new Error("Die Gruppen-Bibliothek konnte nicht gestartet werden.");
+ }
  if(!supabase)supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {error}=await supabase.auth.signInAnonymously();if(error)throw error;
+ const {error}=await supabase.auth.signInAnonymously();
+ if(error)throw error;
 }
 async function openGroup(code,name,create){
  await setupSupabase();displayName=name;
