@@ -43,7 +43,7 @@ h1{font-size:clamp(27px,4vw,38px);margin:0 0 7px;letter-spacing:-1.4px}.sub{colo
     <div><h1 id="heading">Deine Pinnwand.</h1><p class="sub" id="subheading">Schreib deine Gedanken auf – jeder Zettel hat seinen Platz.</p></div>
     <div class="toolbar">
       <span class="status" id="status">Privater Modus</span>
-      <button id="addBtn">＋ Neuer Zettel</button>
+      <button id="addBtn" type="button">＋ Neuer Zettel</button>
     </div>
   </section>
   <section class="board" id="board" aria-label="Pinnwand">
@@ -102,7 +102,10 @@ function render(){
  notes.forEach(n=>{
   const el=document.createElement("article");el.className="note";el.dataset.id=n.id;el.style.background=n.color||COLORS[0];el.style.setProperty("--tilt",`${n.tilt||0}deg`);
   el.innerHTML=`<textarea maxlength="500" aria-label="Notiz">${escapeHtml(n.content||"")}</textarea><div class="note-foot"><span class="note-author">${escapeHtml(n.author||"Ich")}</span><button type="button" class="delete">Löschen</button></div>`;
-  const area=el.querySelector("textarea");area.addEventListener("change",()=>updateNote(n.id,{content:area.value}));
+  const area=el.querySelector("textarea");
+  area.placeholder="Hier schreiben...";
+  area.addEventListener("change",()=>updateNote(n.id,{content:area.value}));
+  area.addEventListener("blur",()=>{if(area.value!==(n.content||""))updateNote(n.id,{content:area.value});});
   el.querySelector(".delete").onclick=()=>deleteNote(n.id);
   el.addEventListener("pointerdown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="BUTTON")return;dragging={id:n.id,x:e.clientX,y:e.clientY,el};el.setPointerCapture?.(e.pointerId)});
   el.addEventListener("pointerup",()=>{if(dragging&&dragging.id===n.id){dragging=null}});
@@ -119,9 +122,13 @@ async function deleteNote(id){
 }
 async function addNote(content,color){
  const n={content,color,author:mode==="solo"?"Ich":displayName,tilt:(Math.random()*2-1)*2};
- if(mode==="solo"){notes.unshift({id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+"-"+Math.random().toString(16).slice(2)),...n});saveSolo();render();return}
- const {error}=await supabase.from("notes").insert({room_id:roomId,user_id:(await supabase.auth.getUser()).data.user.id,content,color,author:displayName,tilt:n.tilt});
- if(error)toast("Zettel konnte nicht gespeichert werden.");
+ if(mode==="solo"){
+  notes.unshift({id:(window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+"-"+Math.random().toString(16).slice(2)),...n});
+  saveSolo();render();return;
+}
+ const {data,error}=await supabase.from("notes").insert({room_id:roomId,user_id:(await supabase.auth.getUser()).data.user.id,content,color,author:displayName,tilt:n.tilt}).select().single();
+ if(error) throw error;
+ notes.unshift(data);render();
 }
 async function setupSupabase(){
  if(!window.supabase||SUPABASE_URL.startsWith("DEINE_")||SUPABASE_ANON_KEY.startsWith("DEIN_"))throw new Error("Zuerst Supabase-URL und anon key in der Datei eintragen.");
@@ -159,17 +166,22 @@ function openNoteModal(){
   $("noteModal").classList.add("show");
 }
 function closeNoteModal(){ $("noteModal").classList.remove("show"); }
-$("addBtn").addEventListener("click", openNoteModal);
+$("addBtn").addEventListener("click", async ()=>{
+  try {
+    await addNote("", COLORS[0]);
+    render();
+    const first = $("board").querySelector(".note textarea");
+    if(first) first.focus();
+  } catch(e) {
+    toast("Zettel konnte nicht erstellt werden: "+(e.message||"Unbekannter Fehler"));
+  }
+});
 $("cancelNote").addEventListener("click", closeNoteModal);
 $("saveNote").addEventListener("click", async ()=>{
   const t=$("noteText").value.trim();
   if(!t){toast("Schreib zuerst eine Nachricht.");$("noteText").focus();return;}
-  try {
-    await addNote(t,selectedColor);
-    closeNoteModal();
-  } catch(e) {
-    toast("Der Zettel konnte nicht gespeichert werden: "+(e.message||"Unbekannter Fehler"));
-  }
+  try { await addNote(t,selectedColor); closeNoteModal(); }
+  catch(e) { toast("Zettel konnte nicht gespeichert werden: "+(e.message||"Unbekannter Fehler")); }
 });
 $("groupBtn").onclick=()=>{$("modalError").textContent="";$("roomCode").value="";$("displayName").value=displayName==="Gast"?"":displayName;$("groupModal").classList.add("show")};
 $("cancelGroup").onclick=()=>$("groupModal").classList.remove("show");
