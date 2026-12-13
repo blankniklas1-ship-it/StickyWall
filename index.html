@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StickyWall – Meine Pinnwand</title>
 <style>
-:root{--page:#f5f3ee;--ink:#292929;--muted:#777;--accent:#344139}
+:root{--page:#f1e9df;--ink:#29231e;--muted:#76685c;--accent:#62432e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:66px;background:#fff;border-bottom:1px solid #e7e3da;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+header{height:66px;background:#f8f3ed;border-bottom:1px solid #dfd1c2;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
 .logo{font-size:21px;font-weight:850;letter-spacing:-.8px}.logo span{color:#c68d2d}
 main{max-width:1150px;margin:auto;padding:26px 20px 50px}
 .top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
@@ -16,20 +16,27 @@ h1{font-size:clamp(27px,4vw,37px);letter-spacing:-1.2px;margin:0 0 5px}
 p{margin:0;color:var(--muted)}
 button{font:inherit;cursor:pointer;border:0}
 .add{background:var(--accent);color:#fff;border-radius:11px;padding:11px 16px;font-weight:700}
-.board{min-height:72vh;height:760px;padding:18px;border:9px solid #80552f;border-radius:9px;position:relative;overflow:hidden;background-color:#b9824e;background-image:linear-gradient(90deg,rgba(65,34,13,.18),transparent 12%,rgba(255,220,165,.12) 48%,rgba(70,38,16,.12)),repeating-linear-gradient(0deg,rgba(75,39,17,.22) 0px,rgba(75,39,17,.22) 2px,transparent 2px,transparent 112px),repeating-linear-gradient(0deg,#a96f3f 0px,#c18a58 54px,#a97445 110px,#986039 112px);box-shadow:inset 0 0 24px #4b2a174d,0 5px 14px #30201030}
-.board:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background:repeating-linear-gradient(3deg,transparent 0 17px,rgba(255,235,195,.18) 18px,transparent 20px,rgba(65,35,15,.12) 22px,transparent 27px)}
-.board:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(35,18,8,.15),transparent 4%,transparent 96%,rgba(35,18,8,.15))}
+.board{min-height:72vh;height:760px;padding:18px;border:10px solid #6b472f;border-radius:10px;position:relative;overflow:hidden;background-color:#9a6847;background-image:radial-gradient(ellipse at 18% 22%,rgba(226,183,139,.22),transparent 38%),radial-gradient(ellipse at 82% 76%,rgba(58,31,18,.18),transparent 42%),repeating-linear-gradient(0deg,rgba(255,226,190,.035) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 28px #42271666,0 6px 18px #30201035}
+.board:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(49,26,14,.18) 100%)}
+.board:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,235,210,.12) .7px,transparent .9px);background-size:5px 5px;opacity:.28}
 .note{position:absolute;z-index:1;width:200px;min-height:190px;padding:13px 13px 10px;box-shadow:0 5px 13px #24201820;display:flex;flex-direction:column;gap:9px;transform:rotate(var(--tilt,0deg))}
 .note-grip{height:17px;margin:-4px -2px 3px;cursor:grab;touch-action:none;position:relative}
 .note-grip:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6 0 12%,#a72f25 22%,#741c18 75%);box-shadow:0 1px 2px #34201488}
 .note.dragging{z-index:10;box-shadow:0 12px 24px #1b120c55}
 .note textarea{width:100%;min-height:112px;flex:1;resize:vertical;background:transparent;border:0;outline:0;color:#292929;font:15px/1.45 system-ui,sans-serif;padding:0}
 .note textarea::placeholder{color:#6b665b99}
-.note-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.palette{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.swatch{width:19px;height:19px;min-width:19px;border-radius:50%;padding:0;border:1px solid #0002}
-.swatch.active{outline:2px solid #343434;outline-offset:2px}
+.note-bottom{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .delete{font-size:11px;color:#444;background:#00000012;border-radius:7px;padding:5px 7px}
+.composer{display:none;background:#f8f3ed;border:1px solid #dfd1c2;border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 5px 16px #3c28151a}
+.composer.open{display:block}
+.composer-title{font-weight:750;margin-bottom:10px}
+.composer-colors{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 13px}
+.swatch{width:29px;height:29px;min-width:29px;border-radius:50%;padding:0;border:1px solid #0003;cursor:pointer}
+.swatch.active{outline:3px solid #60442f;outline-offset:3px}
+.composer textarea{display:block;width:100%;min-height:95px;resize:vertical;border:1px solid #d8c8b8;border-radius:10px;padding:11px;background:#fffdf9;color:#29231e;font:15px/1.45 system-ui,sans-serif;outline-color:#98704f}
+.composer-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
+.cancel{background:#e9dfd5;color:#514235;border-radius:9px;padding:9px 14px;font-weight:650}
+.create{background:#62432e;color:white;border-radius:9px;padding:9px 15px;font-weight:700}
 .empty{width:100%;text-align:center;padding:85px 15px;color:#777}
 .empty b{display:block;color:#444;font-size:18px;margin-bottom:7px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292e2a;color:white;padding:10px 15px;border-radius:10px;display:none}
@@ -40,9 +47,19 @@ button{font:inherit;cursor:pointer;border:0}
 <header><div class="logo">Sticky<span>Wall</span></div><span style="font-size:13px;color:#777">Deine private Pinnwand</span></header>
 <main>
   <div class="top">
-    <div><h1>Deine Pinnwand.</h1><p>Schreib deine Gedanken auf und gestalte deine Zettel in deinen Lieblingsfarben.</p></div>
+    <div><h1>Deine Pinnwand.</h1><p>Wähle zuerst eine Farbe, schreibe deinen Text und platziere den Sticker frei auf deiner Pinnwand.</p></div>
     <button class="add" id="addBtn" type="button">＋ Neuer Zettel</button>
   </div>
+  <section class="composer" id="composer" aria-label="Neuen Sticker erstellen">
+    <div class="composer-title">1. Farbe auswählen</div>
+    <div class="composer-colors" id="composerColors"></div>
+    <div class="composer-title">2. Text schreiben</div>
+    <textarea id="newNoteText" maxlength="500" placeholder="Was möchtest du auf deinen Sticker schreiben?"></textarea>
+    <div class="composer-actions">
+      <button class="cancel" id="cancelCreate" type="button">Abbrechen</button>
+      <button class="create" id="createNote" type="button">Sticker erstellen</button>
+    </div>
+  </section>
   <section class="board" id="board" aria-label="Meine Post-it Pinnwand"></section>
 </main>
 <div class="toast" id="toast"></div>
@@ -74,12 +91,48 @@ function load(){
     notes = Array.isArray(saved) ? saved : [];
   } catch(e) { notes=[]; }
 }
-function addNote(){
-  notes.unshift({id:makeId(),text:"",color:COLORS[0],tilt:(Math.random()*2-1)*1.5,x:18+(notes.length%4)*24,y:18+(notes.length%5)*22});
+let selectedColor = COLORS[0];
+const composer = document.getElementById("composer");
+const newNoteText = document.getElementById("newNoteText");
+const composerColors = document.getElementById("composerColors");
+
+function openComposer(){
+  selectedColor = COLORS[0];
+  newNoteText.value = "";
+  renderComposerColors();
+  composer.classList.add("open");
+  newNoteText.focus();
+}
+function closeComposer(){
+  composer.classList.remove("open");
+}
+function renderComposerColors(){
+  composerColors.replaceChildren();
+  COLORS.forEach(color=>{
+    const swatch=document.createElement("button");
+    swatch.type="button";
+    swatch.className="swatch"+(selectedColor===color?" active":"");
+    swatch.style.backgroundColor=color;
+    swatch.title="Diese Stickerfarbe auswählen";
+    swatch.setAttribute("aria-label","Stickerfarbe auswählen");
+    swatch.addEventListener("click",()=>{
+      selectedColor=color;
+      renderComposerColors();
+    });
+    composerColors.append(swatch);
+  });
+}
+function createNote(){
+  const text = newNoteText.value.trim();
+  if(!text){
+    newNoteText.focus();
+    showToast("Schreib zuerst deinen Text auf den Sticker.");
+    return;
+  }
+  notes.unshift({id:makeId(),text,color:selectedColor,tilt:(Math.random()*2-1)*1.5,x:18+(notes.length%4)*24,y:18+(notes.length%5)*22});
   save();
+  closeComposer();
   render();
-  const first = board.querySelector(".note textarea");
-  if(first) first.focus();
 }
 function removeNote(id){
   notes = notes.filter(note=>note.id!==id);
@@ -91,19 +144,6 @@ function changeText(id,text){
   if(!note) return;
   note.text=text;
   save();
-}
-function changeColor(id,color){
-  const note=notes.find(n=>n.id===id);
-  if(!note || !COLORS.includes(color)) return;
-  note.color=color;
-  save();
-  const card=board.querySelector('[data-id="'+CSS.escape(id)+'"]');
-  if(card){
-    card.style.backgroundColor=color;
-    card.querySelectorAll(".swatch").forEach(btn=>{
-      btn.classList.toggle("active",btn.dataset.color===color);
-    });
-  }
 }
 function render(){
   board.replaceChildren();
@@ -142,21 +182,10 @@ function render(){
     area.addEventListener("input",()=>changeText(note.id,area.value));
 
     const bottom=document.createElement("div"); bottom.className="note-bottom";
-    const palette=document.createElement("div"); palette.className="palette";
-    palette.setAttribute("aria-label","Farbe auswählen");
-    for(const color of COLORS){
-      const swatch=document.createElement("button");
-      swatch.type="button";
-      swatch.className="swatch"+((note.color||COLORS[0])===color?" active":"");
-      swatch.style.backgroundColor=color; swatch.dataset.color=color;
-      swatch.title="Zettelfarbe ändern"; swatch.setAttribute("aria-label","Farbe ändern");
-      swatch.addEventListener("click",()=>changeColor(note.id,color));
-      palette.append(swatch);
-    }
     const del=document.createElement("button");
     del.type="button"; del.className="delete"; del.textContent="Löschen";
     del.addEventListener("click",()=>removeNote(note.id));
-    bottom.append(palette,del); card.append(grip,area,bottom); board.append(card);
+    bottom.append(del); card.append(grip,area,bottom); board.append(card);
 
     grip.addEventListener("pointerdown",event=>{
       event.preventDefault(); card.classList.add("dragging");
@@ -181,7 +210,12 @@ function render(){
     });
   });
 }
-document.getElementById("addBtn").addEventListener("click",addNote);
+document.getElementById("addBtn").addEventListener("click",openComposer);
+document.getElementById("cancelCreate").addEventListener("click",closeComposer);
+document.getElementById("createNote").addEventListener("click",createNote);
+newNoteText.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==="Enter") createNote();
+});
 load();
 render();
 </script>
