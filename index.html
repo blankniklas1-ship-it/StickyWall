@@ -1,48 +1,323 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StickyWall – Deine Pinnwand</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StickyWall – Meine Pinnwand</title>
 <style>
-:root{--page:#f1e9df;--ink:#29231e;--muted:#76685c;--accent:#62432e}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}header{height:66px;background:#f8f3ed;border-bottom:1px solid #dfd1c2;display:flex;align-items:center;justify-content:space-between;padding:0 22px}.logo{font-size:21px;font-weight:850;letter-spacing:-.8px}.logo span{color:#c68d2d}header small{color:#777}main{max-width:1150px;margin:auto;padding:26px 20px 50px}.top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}h1{font-size:clamp(27px,4vw,37px);letter-spacing:-1.2px;margin:0 0 5px}p{margin:0;color:var(--muted)}button{font:inherit;cursor:pointer}.add,.primary{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:11px 16px;font-weight:700}.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.tab{border:1px solid #d6c6b6;background:#f8f3ed;color:#594735;border-radius:10px;padding:9px 13px;font-weight:650}.tab.active{background:#62432e;color:white;border-color:#62432e}.tab-add{border:1px dashed #987a60;background:transparent;color:#62432e;border-radius:10px;padding:9px 13px;font-weight:700}.board-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.board-name{font-weight:750;color:#62432e}.small-actions{display:flex;gap:7px}.small-btn{background:#e9dfd5;color:#514235;border:0;border-radius:8px;padding:7px 10px;font-size:13px}.board{min-height:72vh;height:760px;padding:18px;border:10px solid #765033;border-radius:10px;position:relative;overflow:hidden;background:#b88a5d url("wood-texture.svg") center center/cover no-repeat;box-shadow:inset 0 0 18px #37200f2e,0 6px 18px #30201035}.note{position:absolute;z-index:1;width:190px;height:190px;padding:24px 15px 12px;box-shadow:0 5px 13px #24201820;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transform:rotate(var(--tilt,0deg));cursor:grab;touch-action:none;overflow:hidden}.note.dragging{z-index:10;box-shadow:0 12px 24px #1b120c55}.pin{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffaaa0 0 12%,#e04439 35%,#b51f1c 78%);box-shadow:0 1px 2px #3b171777,0 0 0 1px #8f211b55;pointer-events:none}.note-text{width:100%;flex:1;min-height:0;overflow-wrap:anywhere;white-space:pre-wrap;color:#292929;font:15px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}.note-bottom{display:flex;justify-content:flex-end;gap:6px}.delete{font-size:11px;color:#444;background:#00000012;border:0;border-radius:7px;padding:5px 7px}.composer,.panel{display:none;background:#f8f3ed;border:1px solid #dfd1c2;border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 5px 16px #3c28151a}.composer.open,.panel.open{display:block}.composer-title{font-weight:750;margin-bottom:10px}.composer-colors{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 13px}.swatch{width:29px;height:29px;min-width:29px;border-radius:50%;padding:0;border:1px solid #0003}.swatch.active{outline:3px solid #60442f;outline-offset:3px}.composer textarea,.field{display:block;width:100%;border:1px solid #d8c8b8;border-radius:10px;padding:11px;background:#fffdf9;color:#29231e;font:15px/1.45 system-ui,sans-serif}.composer textarea{min-height:95px;resize:vertical}.composer-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}.cancel{background:#e9dfd5;color:#514235;border:0;border-radius:9px;padding:9px 14px;font-weight:650}.create{background:#62432e;color:white;border:0;border-radius:9px;padding:9px 15px;font-weight:700}.empty{width:100%;text-align:center;padding:85px 15px;color:#777;position:relative;z-index:1}.empty b{display:block;color:#444;font-size:18px;margin-bottom:7px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{margin:0;font-size:22px}.calendar-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.8fr);gap:18px}.calendar-box,.today-box{background:#fffdf9;border:1px solid #e2d5c8;border-radius:13px;padding:15px}.month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.month-head button{background:#eee5dc;border:0;border-radius:8px;padding:7px 11px}.month-title{font-weight:750}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday,.day{min-height:39px;display:grid;place-items:center;border-radius:8px;font-size:13px}.weekday{color:#887665;font-weight:700;min-height:28px}.day{background:#f4eee8;border:0;color:#33291f}.day.out{opacity:.35}.day.today{outline:2px solid #9a704b;font-weight:800}.day.has-event:after{content:"";width:5px;height:5px;background:#c68d2d;border-radius:50%;position:absolute;transform:translateY(13px)}.day{position:relative}.day.selected{background:#62432e;color:white}.event-list{display:flex;flex-direction:column;gap:8px}.event{background:#f5eee7;border-radius:9px;padding:10px 11px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.event strong{display:block}.event small{color:#78695b}.event button{border:0;background:#e8ddd2;border-radius:7px;padding:5px 7px;color:#594735}.today-empty{color:#817366;padding:12px 0}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292e2a;color:white;padding:10px 15px;border-radius:10px;display:none;z-index:30}
-@media(max-width:650px){header{padding:0 14px}main{padding:20px 12px}.top{align-items:flex-start;flex-direction:column}.board{height:900px;min-height:900px;padding:10px;border-width:6px}.note{width:150px;height:150px;padding:22px 11px 9px}.note-text{font-size:14px}.calendar-layout{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.board-tools{align-items:flex-start;flex-direction:column}.swatch{width:25px;height:25px;min-width:25px}}
-</style></head><body>
-<header><div class="logo">Sticky<span>Wall</span></div><small>Deine persönliche Pinnwand</small></header>
+:root{--page:#f1e9df;--ink:#29231e;--muted:#76685c;--accent:#62432e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:66px;background:#f8f3ed;border-bottom:1px solid #dfd1c2;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:21px;font-weight:850;letter-spacing:-.8px}.logo span{color:#c68d2d}
+main{max-width:1150px;margin:auto;padding:26px 20px 50px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+h1{font-size:clamp(27px,4vw,37px);letter-spacing:-1.2px;margin:0 0 5px}
+p{margin:0;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0}
+.add{background:var(--accent);color:#fff;border-radius:11px;padding:11px 16px;font-weight:700}
+.board{min-height:72vh;height:760px;padding:18px;border:10px solid #765033;border-radius:10px;position:relative;overflow:hidden;background:#b88a5d url("wood-texture.png") center center / cover no-repeat;box-shadow:inset 0 0 18px rgba(55,32,15,.18),0 6px 18px #30201035}
+.board:before{content:none}
+.board:after{content:none}
+.note{position:absolute;z-index:1;width:190px;height:190px;padding:24px 15px 12px;box-shadow:0 5px 13px #24201820;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transform:rotate(var(--tilt,0deg));cursor:grab;touch-action:none;overflow:hidden}
+.note.dragging{z-index:10;box-shadow:0 12px 24px #1b120c55}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:25px;height:25px;
+  background:linear-gradient(135deg,transparent 0 48%,rgba(70,48,29,.16) 49% 53%,rgba(255,255,255,.62) 54% 100%);
+  clip-path:polygon(0 100%,100% 0,100% 100%);filter:drop-shadow(-2px -2px 2px #00000012);pointer-events:none}
+.note::before{content:"";position:absolute;left:0;top:0;width:19px;height:19px;
+  background:linear-gradient(315deg,transparent 0 48%,rgba(70,48,29,.10) 49% 53%,rgba(255,255,255,.38) 54% 100%);
+  clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
+.pin{position:absolute;top:8px;left:50%;right:auto;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffaaa0 0 12%,#e04439 35%,#b51f1c 78%);box-shadow:0 1px 2px #3b171777,0 0 0 1px #8f211b55;pointer-events:none}
+.note-text{width:100%;flex:1;min-height:0;overflow-wrap:anywhere;white-space:pre-wrap;color:#292929;font:15px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+.note-bottom{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.delete{font-size:11px;color:#444;background:#00000012;border-radius:7px;padding:5px 7px;cursor:pointer}
+.shopping-panel{display:none;background:#f8f3ed;border:1px solid #dfd1c2;border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 5px 16px #3c28151a}
+.shopping-panel.open{display:block}
+.shopping-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.shopping-title{font-weight:800;font-size:17px}
+.shopping-form{display:flex;gap:8px;margin-bottom:12px}
+.shopping-form input{min-width:0;flex:1;border:1px solid #d8c8b8;border-radius:9px;padding:10px 11px;background:#fffdf9;font:inherit}
+.shopping-add{background:#62432e;color:#fff;border-radius:9px;padding:9px 13px;font-weight:700}
+.shopping-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.shopping-item{display:flex;align-items:center;gap:9px;background:#fffdf9;border:1px solid #eadfd4;border-radius:9px;padding:9px 10px}
+.shopping-item input{width:18px;height:18px;accent-color:#62432e;flex:0 0 auto}
+.shopping-item span{flex:1;overflow-wrap:anywhere}
+.shopping-item.done span{text-decoration:line-through;color:#96897d}
+.shopping-delete{background:#eee5dc;color:#604c3b;border-radius:7px;padding:5px 8px;font-size:12px}
+.shopping-empty{color:#8a7c70;text-align:center;padding:12px 4px;font-size:14px}
+.shopping-footer{display:flex;justify-content:flex-end;margin-top:10px}
+.shopping-clear{background:#e9dfd5;color:#514235;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:650}
+.composer{display:none;background:#f8f3ed;border:1px solid #dfd1c2;border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 5px 16px #3c28151a}
+.composer.open{display:block}
+.composer-title{font-weight:750;margin-bottom:10px}
+.composer-colors{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 13px}
+.swatch{width:29px;height:29px;min-width:29px;border-radius:50%;padding:0;border:1px solid #0003;cursor:pointer}
+.swatch.active{outline:3px solid #60442f;outline-offset:3px}
+.composer textarea{display:block;width:100%;min-height:95px;resize:vertical;border:1px solid #d8c8b8;border-radius:10px;padding:11px;background:#fffdf9;color:#29231e;font:15px/1.45 system-ui,sans-serif;outline-color:#98704f}
+.composer-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
+.cancel{background:#e9dfd5;color:#514235;border-radius:9px;padding:9px 14px;font-weight:650}
+.create{background:#62432e;color:white;border-radius:9px;padding:9px 15px;font-weight:700}
+.empty{width:100%;text-align:center;padding:85px 15px;color:#777}
+.empty b{display:block;color:#444;font-size:18px;margin-bottom:7px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292e2a;color:white;padding:10px 15px;border-radius:10px;display:none}
+@media(max-width:600px){header{padding:0 14px}main{padding:20px 12px}.top{align-items:flex-start;flex-direction:column}.board{height:900px;min-height:900px;padding:10px;border-width:6px}.note{width:150px;height:150px;padding:22px 11px 9px}.note-text{font-size:14px}.swatch{width:17px;height:17px;min-width:17px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Sticky<span>Wall</span></div><span style="font-size:13px;color:#777">Deine private Pinnwand</span></header>
 <main>
-<div class="top"><div><h1>Deine Pinnwand.</h1><p>Erstelle eigene Pinnwände und behalte deine Notizen und Termine im Blick.</p></div><button class="add" id="addBtn">＋ Neuer Zettel</button></div>
-<nav class="tabs" id="tabs" aria-label="Deine Pinnwände"></nav>
-<div class="board-tools"><span class="board-name" id="boardName"></span><div class="small-actions"><button class="small-btn" id="renameBoard">Umbenennen</button><button class="small-btn" id="deleteBoard">Pinnwand löschen</button><button class="small-btn" id="calendarToggle">Kalender öffnen</button></div></div>
-<section class="composer" id="composer"><div class="composer-title">1. Farbe auswählen</div><div class="composer-colors" id="composerColors"></div><div class="composer-title">2. Text schreiben</div><textarea id="newNoteText" maxlength="500" placeholder="Was möchtest du auf deinen Sticker schreiben?"></textarea><div class="composer-actions"><button class="cancel" id="cancelCreate">Abbrechen</button><button class="create" id="createNote">Post-it erstellen</button></div></section>
-<section class="panel" id="calendarPanel"><div class="section-head"><h2>Calendar</h2><button class="small-btn" id="closeCalendar">Schliessen</button></div><div class="calendar-layout"><div class="calendar-box"><div class="month-head"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><span class="month-title" id="monthTitle"></span><button id="nextMonth" aria-label="Nächster Monat">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div><div class="today-box"><h3 id="selectedTitle" style="margin:0 0 10px">Today</h3><div class="event-list" id="eventList"></div><button class="create" id="addEvent" style="margin-top:13px">＋ Add Event</button></div></div>
-<div class="panel" id="eventForm" style="margin-top:14px;margin-bottom:0"><div class="composer-title">Neuen Termin eintragen</div><input class="field" id="eventTitle" maxlength="100" placeholder="Titel des Termins"><div class="form-row"><input class="field" type="date" id="eventDate"><input class="field" type="time" id="eventTime"></div><div class="composer-actions"><button class="cancel" id="cancelEvent">Abbrechen</button><button class="create" id="saveEvent">Termin speichern</button></div></div></section>
-<section class="board" id="board" aria-label="Deine Post-it Pinnwand"></section>
-</main><div class="toast" id="toast"></div>
+  <div class="top">
+    <div><h1>Deine Pinnwand.</h1><p>Wähle zuerst eine Farbe, schreibe deinen Text und erstelle deinen fertigen quadratischen Post-it.</p></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="add" id="shoppingBtn" type="button">☷ Einkaufsliste</button><button class="add" id="addBtn" type="button">＋ Neuer Zettel</button></div>
+  </div>
+  <section class="shopping-panel" id="shoppingPanel" aria-label="Einkaufsliste">
+    <div class="shopping-head"><div class="shopping-title">Meine Einkaufsliste</div><button class="cancel" id="closeShopping" type="button">Schliessen</button></div>
+    <form class="shopping-form" id="shoppingForm">
+      <input id="shoppingInput" type="text" maxlength="100" placeholder="Was brauchst du?" aria-label="Neuer Einkauf" />
+      <button class="shopping-add" type="submit">Hinzufügen</button>
+    </form>
+    <ul class="shopping-list" id="shoppingItems"></ul>
+    <div class="shopping-footer"><button class="shopping-clear" id="clearBought" type="button">Erledigte löschen</button></div>
+  </section>
+  <section class="composer" id="composer" aria-label="Neuen Post-it erstellen">
+    <div class="composer-title">1. Farbe auswählen</div>
+    <div class="composer-colors" id="composerColors"></div>
+    <div class="composer-title">2. Text schreiben</div>
+    <textarea id="newNoteText" maxlength="500" placeholder="Was möchtest du auf deinen Sticker schreiben?"></textarea>
+    <div class="composer-actions">
+      <button class="cancel" id="cancelCreate" type="button">Abbrechen</button>
+      <button class="create" id="createNote" type="button">Post-it erstellen</button>
+    </div>
+  </section>
+  <section class="board" id="board" aria-label="Meine Post-it Pinnwand"></section>
+</main>
+<div class="toast" id="toast"></div>
 <script>
 "use strict";
-const COLORS=["#fff0a8","#ffd8df","#cce8ff","#d8f2d0","#eadcff","#ffdfbd","#ffffff","#ffc9a8","#d5e7dc","#e8e0c9"];
-const STORAGE_KEY="stickywall_personal_v3";
-const LEGACY_KEY="stickywall_solo_notes_v2";
-const $=id=>document.getElementById(id);
-const board=$("board"),toastBox=$("toast");let data={boards:[],activeId:null,events:[]};let selectedColor=COLORS[0];let viewDate=new Date();let selectedDate=isoDate(new Date());
-function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function makeId(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
-function toast(m){toastBox.textContent=m;toastBox.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastBox.style.display="none",2200)}
-function activeBoard(){return data.boards.find(b=>b.id===data.activeId)||data.boards[0]}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){toast("Speichern im Browser nicht möglich.")}}
-function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.boards)){data={boards:parsed.boards,activeId:parsed.activeId,events:Array.isArray(parsed.events)?parsed.events:[]}}}}catch(e){}
-if(!data.boards.length){let old=[];try{const v=JSON.parse(localStorage.getItem(LEGACY_KEY)||"[]");if(Array.isArray(v))old=v}catch(e){}data.boards=[{id:makeId(),name:"Meine Pinnwand",notes:old}];data.activeId=data.boards[0].id;save()}}
-function renderTabs(){const nav=$("tabs");nav.replaceChildren();data.boards.forEach(b=>{const btn=document.createElement("button");btn.className="tab"+(b.id===data.activeId?" active":"");btn.textContent=b.name;btn.onclick=()=>{data.activeId=b.id;save();renderAll()};nav.append(btn)});const add=document.createElement("button");add.className="tab-add";add.textContent="＋ Neue Pinnwand";add.onclick=createBoard;nav.append(add);$("boardName").textContent=activeBoard().name}
-function createBoard(){const name=prompt("Wie soll deine neue Pinnwand heissen?");if(!name||!name.trim())return;const b={id:makeId(),name:name.trim().slice(0,40),notes:[]};data.boards.push(b);data.activeId=b.id;save();renderAll()}
-function renameBoard(){const b=activeBoard();const name=prompt("Neuer Name für diese Pinnwand:",b.name);if(!name||!name.trim())return;b.name=name.trim().slice(0,40);save();renderAll()}
-function deleteBoard(){if(data.boards.length===1){toast("Mindestens eine Pinnwand muss bleiben.");return}const b=activeBoard();if(!confirm("Pinnwand „"+b.name+"“ mit allen ihren Post-its löschen?"))return;data.boards=data.boards.filter(x=>x.id!==b.id);data.activeId=data.boards[0].id;save();renderAll()}
-function renderComposerColors(){const box=$("composerColors");box.replaceChildren();COLORS.forEach(c=>{const s=document.createElement("button");s.className="swatch"+(c===selectedColor?" active":"");s.style.background=c;s.title="Farbe auswählen";s.onclick=()=>{selectedColor=c;renderComposerColors()};box.append(s)})}
-function openComposer(){selectedColor=COLORS[0];$("newNoteText").value="";renderComposerColors();$("composer").classList.add("open");$("newNoteText").focus()}
-function createNote(){const text=$("newNoteText").value.trim();if(!text){toast("Schreib zuerst deinen Text auf den Sticker.");return}const notes=activeBoard().notes;notes.unshift({id:makeId(),text,color:selectedColor,tilt:(Math.random()*2-1)*1.5,x:18+(notes.length%4)*24,y:18+(notes.length%5)*22});save();$("composer").classList.remove("open");renderBoard()}
-function removeNote(id){const b=activeBoard();b.notes=b.notes.filter(n=>n.id!==id);save();renderBoard()}
-function renderBoard(){board.replaceChildren();const notes=activeBoard().notes;if(!notes.length){const e=document.createElement("div");e.className="empty";const strong=document.createElement("b");strong.textContent="Diese Pinnwand ist noch leer.";const span=document.createElement("span");span.textContent="Klicke auf „Neuer Zettel“, um loszulegen.";e.append(strong,span);board.append(e);return}const mobile=matchMedia("(max-width:600px)").matches,w=mobile?150:190,maxX=Math.max(0,board.clientWidth-w-24),maxY=Math.max(0,board.clientHeight-w-24);notes.forEach((n,i)=>{if(!Number.isFinite(n.x))n.x=Math.min(maxX,14+(i%3)*(w+18));if(!Number.isFinite(n.y))n.y=Math.min(maxY,18+Math.floor(i/3)*215);const card=document.createElement("article");card.className="note";card.style.left=Math.max(0,Math.min(maxX,n.x))+"px";card.style.top=Math.max(0,Math.min(maxY,n.y))+"px";card.style.backgroundColor=COLORS.includes(n.color)?n.color:COLORS[0];card.style.setProperty("--tilt",(Number(n.tilt)||0)+"deg");const pin=document.createElement("span");pin.className="pin";const txt=document.createElement("div");txt.className="note-text";txt.textContent=n.text||"";const bottom=document.createElement("div");bottom.className="note-bottom";const del=document.createElement("button");del.className="delete";del.textContent="Löschen";del.onclick=()=>removeNote(n.id);bottom.append(del);card.append(pin,txt,bottom);board.append(card);card.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;e.preventDefault();card.classList.add("dragging");card.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY,ox=parseFloat(card.style.left)||0,oy=parseFloat(card.style.top)||0;const move=ev=>{const x=Math.max(0,Math.min(board.clientWidth-card.offsetWidth-8,ox+ev.clientX-sx)),y=Math.max(0,Math.min(board.clientHeight-card.offsetHeight-8,oy+ev.clientY-sy));card.style.left=x+"px";card.style.top=y+"px";n.x=x;n.y=y};const finish=()=>{card.classList.remove("dragging");card.removeEventListener("pointermove",move);card.removeEventListener("pointerup",finish);card.removeEventListener("pointercancel",finish);save()};card.addEventListener("pointermove",move);card.addEventListener("pointerup",finish);card.addEventListener("pointercancel",finish)})})}
-function openCalendar(){viewDate=new Date(selectedDate+"T12:00:00");$("calendarPanel").classList.add("open");renderCalendar()}
-function renderCalendar(){const y=viewDate.getFullYear(),m=viewDate.getMonth();$("monthTitle").textContent=new Intl.DateTimeFormat("de-CH",{month:"long",year:"numeric"}).format(viewDate);const grid=$("calendarGrid");grid.replaceChildren();["Mo","Di","Mi","Do","Fr","Sa","So"].forEach(d=>{const el=document.createElement("div");el.className="weekday";el.textContent=d;grid.append(el)});const first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset);for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=isoDate(d),el=document.createElement("button");el.className="day"+(d.getMonth()!==m?" out":"")+(key===isoDate(new Date())?" today":"")+(key===selectedDate?" selected":"")+(data.events.some(e=>e.date===key)?" has-event":"");el.textContent=d.getDate();el.onclick=()=>{selectedDate=key;renderCalendar()};grid.append(el)}$("selectedTitle").textContent=selectedDate===isoDate(new Date())?"Today":new Intl.DateTimeFormat("de-CH",{dateStyle:"full"}).format(new Date(selectedDate+"T12:00:00"));const list=$("eventList");list.replaceChildren();const events=data.events.filter(e=>e.date===selectedDate).sort((a,b)=>(a.time||"").localeCompare(b.time||""));if(!events.length){const empty=document.createElement("div");empty.className="today-empty";empty.textContent="Für diesen Tag sind noch keine Termine eingetragen.";list.append(empty)}events.forEach(e=>{const item=document.createElement("div");item.className="event";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=e.title;const small=document.createElement("small");small.textContent=e.time||"Keine Uhrzeit";info.append(strong,small);const del=document.createElement("button");del.textContent="Löschen";del.onclick=()=>{data.events=data.events.filter(x=>x.id!==e.id);save();renderCalendar()};item.append(info,del);list.append(item)})}
-function saveEvent(){const title=$("eventTitle").value.trim(),date=$("eventDate").value,time=$("eventTime").value;if(!title||!date){toast("Bitte Titel und Datum eingeben.");return}data.events.push({id:makeId(),title,date,time});selectedDate=date;viewDate=new Date(date+"T12:00:00");save();$("eventForm").classList.remove("open");$("eventTitle").value="";$("eventTime").value="";renderCalendar()}
-function renderAll(){renderTabs();renderBoard()}
-$("addBtn").onclick=openComposer;$("cancelCreate").onclick=()=>$("composer").classList.remove("open");$("createNote").onclick=createNote;$("renameBoard").onclick=renameBoard;$("deleteBoard").onclick=deleteBoard;$("calendarToggle").onclick=openCalendar;$("closeCalendar").onclick=()=>$("calendarPanel").classList.remove("open");$("prevMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};$("nextMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};$("addEvent").onclick=()=>{$("eventForm").classList.add("open");$("eventDate").value=selectedDate};$("cancelEvent").onclick=()=>$("eventForm").classList.remove("open");$("saveEvent").onclick=saveEvent;$("newNoteText").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")createNote()});load();renderAll();
-</script></body></html>
+const COLORS = ["#fff0a8","#ffd8df","#cce8ff","#d8f2d0","#eadcff","#ffdfbd","#ffffff","#ffc9a8","#d5e7dc","#e8e0c9"];
+const STORAGE_KEY = "stickywall_solo_notes_v2";
+const board = document.getElementById("board");
+const toastBox = document.getElementById("toast");
+let notes = [];
+
+function showToast(message){
+  toastBox.textContent = message;
+  toastBox.style.display = "block";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>toastBox.style.display="none",2200);
+}
+function makeId(){
+  return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+    Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); }
+  catch(e){ showToast("Speichern im Browser ist gerade nicht möglich."); }
+}
+function load(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    notes = Array.isArray(saved) ? saved : [];
+  } catch(e) { notes=[]; }
+}
+let selectedColor = COLORS[0];
+const composer = document.getElementById("composer");
+const newNoteText = document.getElementById("newNoteText");
+const composerColors = document.getElementById("composerColors");
+
+function openComposer(){
+  selectedColor = COLORS[0];
+  newNoteText.value = "";
+  renderComposerColors();
+  composer.classList.add("open");
+  newNoteText.focus();
+}
+function closeComposer(){
+  composer.classList.remove("open");
+}
+function renderComposerColors(){
+  composerColors.replaceChildren();
+  COLORS.forEach(color=>{
+    const swatch=document.createElement("button");
+    swatch.type="button";
+    swatch.className="swatch"+(selectedColor===color?" active":"");
+    swatch.style.backgroundColor=color;
+    swatch.title="Diese Stickerfarbe auswählen";
+    swatch.setAttribute("aria-label","Stickerfarbe auswählen");
+    swatch.addEventListener("click",()=>{
+      selectedColor=color;
+      renderComposerColors();
+    });
+    composerColors.append(swatch);
+  });
+}
+function createNote(){
+  const text = newNoteText.value.trim();
+  if(!text){
+    newNoteText.focus();
+    showToast("Schreib zuerst deinen Text auf den Sticker.");
+    return;
+  }
+  notes.unshift({id:makeId(),text,color:selectedColor,tilt:(Math.random()*2-1)*1.5,x:18+(notes.length%4)*24,y:18+(notes.length%5)*22});
+  save();
+  closeComposer();
+  render();
+}
+function removeNote(id){
+  notes = notes.filter(note=>note.id!==id);
+  save();
+  render();
+}
+function render(){
+  board.replaceChildren();
+  if(notes.length===0){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.style.position="relative";
+    empty.style.zIndex="1";
+    const title=document.createElement("b");
+    title.textContent="Deine Pinnwand ist noch leer.";
+    const hint=document.createElement("span");
+    hint.textContent="Klicke auf „Neuer Zettel“, um loszulegen.";
+    empty.append(title,hint);
+    board.append(empty);
+    return;
+  }
+  const mobile=window.matchMedia("(max-width:600px)").matches;
+  const cardWidth=mobile?150:190;
+  const cardHeight=cardWidth;
+  const maxX=Math.max(0,board.clientWidth-cardWidth-24);
+  const maxY=Math.max(0,board.clientHeight-cardHeight-24);
+  notes.forEach((note,index)=>{
+    if(!Number.isFinite(note.x)) note.x=Math.min(maxX,14+(index%3)*(cardWidth+18)+(index%2)*11);
+    if(!Number.isFinite(note.y)) note.y=Math.min(maxY,18+Math.floor(index/3)*215+(index%3)*13);
+    const card=document.createElement("article");
+    card.className="note"; card.dataset.id=note.id;
+    card.style.left=Math.max(0,Math.min(maxX,note.x))+"px";
+    card.style.top=Math.max(0,Math.min(maxY,note.y))+"px";
+    const exactColor=COLORS.includes(note.color)?note.color:COLORS[0];
+    card.style.backgroundColor=exactColor;
+    card.style.setProperty("--tilt",(Number(note.tilt)||0)+"deg");
+
+    const pin=document.createElement("span");
+    pin.className="pin";
+    pin.setAttribute("aria-hidden","true");
+
+    const text=document.createElement("div");
+    text.className="note-text";
+    text.textContent=note.text||"";
+
+    const bottom=document.createElement("div"); bottom.className="note-bottom";
+    const del=document.createElement("button");
+    del.type="button"; del.className="delete"; del.textContent="Löschen";
+    del.addEventListener("click",()=>removeNote(note.id));
+    bottom.append(del); card.append(pin,text,bottom); board.append(card);
+
+    card.addEventListener("pointerdown",event=>{
+      if(event.target.closest("button")) return;
+      event.preventDefault(); card.classList.add("dragging");
+      card.setPointerCapture(event.pointerId);
+      const sx=event.clientX, sy=event.clientY;
+      const ox=parseFloat(card.style.left)||0, oy=parseFloat(card.style.top)||0;
+      const move=e=>{
+        const x=Math.max(0,Math.min(board.clientWidth-card.offsetWidth-8,ox+e.clientX-sx));
+        const y=Math.max(0,Math.min(board.clientHeight-card.offsetHeight-8,oy+e.clientY-sy));
+        card.style.left=x+"px"; card.style.top=y+"px"; note.x=x; note.y=y;
+      };
+      const finish=()=>{
+        card.classList.remove("dragging");
+        card.removeEventListener("pointermove",move);
+        card.removeEventListener("pointerup",finish);
+        card.removeEventListener("pointercancel",finish);
+        save();
+      };
+      card.addEventListener("pointermove",move);
+      card.addEventListener("pointerup",finish);
+      card.addEventListener("pointercancel",finish);
+    });
+  });
+}
+const SHOPPING_KEY = "stickywall_private_shopping_v1";
+const shoppingPanel = document.getElementById("shoppingPanel");
+const shoppingInput = document.getElementById("shoppingInput");
+const shoppingItems = document.getElementById("shoppingItems");
+let shopping = [];
+function saveShopping(){
+  try { localStorage.setItem(SHOPPING_KEY, JSON.stringify(shopping)); }
+  catch(e) { showToast("Einkaufsliste konnte nicht gespeichert werden."); }
+}
+function loadShopping(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(SHOPPING_KEY) || "[]");
+    shopping = Array.isArray(saved) ? saved : [];
+  } catch(e) { shopping = []; }
+}
+function renderShopping(){
+  shoppingItems.replaceChildren();
+  if(shopping.length === 0){
+    const empty = document.createElement("li");
+    empty.className = "shopping-empty";
+    empty.textContent = "Deine Einkaufsliste ist noch leer.";
+    shoppingItems.append(empty);
+    return;
+  }
+  shopping.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "shopping-item" + (item.done ? " done" : "");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = !!item.done;
+    check.setAttribute("aria-label", item.text + " erledigt");
+    check.addEventListener("change", () => {
+      item.done = check.checked;
+      saveShopping();
+      renderShopping();
+    });
+    const label = document.createElement("span");
+    label.textContent = item.text;
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "shopping-delete";
+    del.textContent = "Löschen";
+    del.addEventListener("click", () => {
+      shopping = shopping.filter(entry => entry.id !== item.id);
+      saveShopping();
+      renderShopping();
+    });
+    li.append(check, label, del);
+    shoppingItems.append(li);
+  });
+}
+document.getElementById("shoppingBtn").addEventListener("click", () => {
+  shoppingPanel.classList.toggle("open");
+  if(shoppingPanel.classList.contains("open")) shoppingInput.focus();
+});
+document.getElementById("closeShopping").addEventListener("click", () => shoppingPanel.classList.remove("open"));
+document.getElementById("shoppingForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = shoppingInput.value.trim();
+  if(!text) { shoppingInput.focus(); return; }
+  shopping.unshift({id:makeId(), text, done:false});
+  shoppingInput.value = "";
+  saveShopping();
+  renderShopping();
+  shoppingInput.focus();
+});
+document.getElementById("clearBought").addEventListener("click", () => {
+  shopping = shopping.filter(item => !item.done);
+  saveShopping();
+  renderShopping();
+});
+document.getElementById("addBtn").addEventListener("click",openComposer);
+document.getElementById("cancelCreate").addEventListener("click",closeComposer);
+document.getElementById("createNote").addEventListener("click",createNote);
+newNoteText.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==="Enter") createNote();
+});
+load();
+loadShopping();
+renderShopping();
+render();
+</script>
+</body>
+</html>
